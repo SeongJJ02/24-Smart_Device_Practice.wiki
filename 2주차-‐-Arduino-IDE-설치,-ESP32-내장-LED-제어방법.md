@@ -29,6 +29,6 @@ Arduino IDE를 실행 후 왼쪽 상단에 파일 -> 기본 설정에 들어가 
 
 ![fff](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/019250cc-294f-46be-bf3f-4d9f59b81e32)
 
-
+아래 동그라미를 클릭 한 후 보드 매니저 창에 esp32 를 검색 후 해당 네모 박스 항목을 다운로드 한다.
 ![ggg](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/a4cf83e2-b4ee-46c7-ab02-aea0f1fe83c1)
 
