@@ -45,7 +45,7 @@ Arduino IDE를 실행 후 왼쪽 상단에 파일 -> 기본 설정에 들어가 
 
 ![333](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/0a8024e6-89bd-49c9-96aa-05ec141d32ae)
 
-드라이버가 설치 되었으면 다시 Arduino IDE에 들어가 보드 및 포트 선택에서 해당 박스대로 따라해준다.\
+드라이버가 설치 되었으면 다시 Arduino IDE에 들어가 보드 및 포트 선택에서 해당 박스대로 따라해준다.
 
 BOARDS에 "doit" 을 검색 후 "DOIT ESP32 DEVKIT V1"을 클릭 후 "PORTS" 에서 본인이 연결한 esp32 포트를 선택해 준 뒤 확인을 눌러준다.
 
