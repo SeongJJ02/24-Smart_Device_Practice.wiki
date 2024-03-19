@@ -3,7 +3,7 @@
 * Arduino IDE 설치
   * cp210 드라이브 설치
   * Arduino IDE 설정 방법
-  * ESP32 내장 LED 제어
+* ESP32 내장 LED 제어
 
 # Arduino IDE 설치
 ## Arduino IDE 설치
