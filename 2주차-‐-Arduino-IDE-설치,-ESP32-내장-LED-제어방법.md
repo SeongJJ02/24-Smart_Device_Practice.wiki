@@ -33,11 +33,25 @@ Arduino IDE를 실행 후 왼쪽 상단에 파일 -> 기본 설정에 들어가 
 아래 동그라미를 클릭 한 후 보드 매니저 창에 esp32 를 검색 후 해당 네모 박스 항목을 다운로드 한다.
 ![ggg](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/a4cf83e2-b4ee-46c7-ab02-aea0f1fe83c1)
 
+그 뒤 윈도우 키 -> 검색 -> "장치 관리자" 타이핑 -> 기타 장치 -> 드라이버 업데이트 순으로 진행해준다.
+
 ![hhh](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/40e3db66-8c28-406a-ab3f-61b84765e80a)
+
+그러면 해당 창이 나올텐데 네모 박스 " 내 컴퓨터에서 드라이버 찾아보기" 를 클릭해준 뒤
 
 ![222](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/871b9d9e-eba4-47e0-83c3-a4007bd04c3b)
 
+아까 다운로드 한 cp210 드라이브를 설치한 곳을 찾아 폴더 선택을 한 후 확인을 눌러 드라이버를 설치한다.
+
 ![333](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/0a8024e6-89bd-49c9-96aa-05ec141d32ae)
+
+드라이버가 설치 되었으면 다시 Arduino IDE에 들어가 보드 및 포트 선택에서 해당 박스대로 따라해준다.\
+
+BOARDS에 "doit" 을 검색 후 "DOIT ESP32 DEVKIT V1"을 클릭 후 "PORTS" 에서 본인이 연결한 esp32 포트를 선택해 준 뒤 확인을 눌러준다.
+
+그러면 이것으로 ESP 32 사용을 위한 설정은 끝이 난다.
+
+이제 다음 ESP32 내장 LED 제어 단계로 넘어가보자.
 
 ![aa](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/d25caf1b-395d-4d70-879e-66a9251c08b8)
 
