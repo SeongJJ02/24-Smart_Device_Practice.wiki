@@ -37,7 +37,7 @@ Arduino IDE를 실행 후 왼쪽 상단에 파일 -> 기본 설정에 들어가 
 
 ![hhh](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/40e3db66-8c28-406a-ab3f-61b84765e80a)
 
-그러면 해당 창이 나올텐데 네모 박스 " 내 컴퓨터에서 드라이버 찾아보기" 를 클릭해준 뒤
+그러면 해당 창이 나오는데 네모 박스 " 내 컴퓨터에서 드라이버 찾아보기" 를 클릭해준 뒤
 
 ![222](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/871b9d9e-eba4-47e0-83c3-a4007bd04c3b)
 
