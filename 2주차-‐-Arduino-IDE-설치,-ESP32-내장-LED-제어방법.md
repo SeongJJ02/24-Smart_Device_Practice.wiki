@@ -43,4 +43,11 @@ Arduino IDE를 실행 후 왼쪽 상단에 파일 -> 기본 설정에 들어가 
 
 ![ss](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/c28a0c1a-ad10-489b-9271-a7374a1c0c53)
 
+# ESP32 내장 LED 제어
+
+사진에 표시한 것을 토대로 파일 -> 예제 -> 01 Basics -> Blink 순서대로 진행해준다.
 ![dd](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/d5af94c6-7c4c-4043-ba9a-7eccf748727e)
+
+네모로 표시한 것처럼 설정이 잘 되어있는지 확인하고 잘 되어있을 시 동그라미로 표시한 화살표를 눌러 컴파일 해준다.
+
+![123123](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/1def24f7-9dec-49d6-8026-437d377bc65e)
