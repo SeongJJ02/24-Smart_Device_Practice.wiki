@@ -28,3 +28,5 @@ Arduino IDE를 실행 후 왼쪽 상단에 파일 -> 기본 설정에 들어가 
 >  https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
 
 ![fff](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/019250cc-294f-46be-bf3f-4d9f59b81e32)
+
+
