@@ -47,22 +47,25 @@ Arduino IDE를 실행 후 왼쪽 상단에 파일 -> 기본 설정에 들어가 
 
 드라이버가 설치 되었으면 다시 Arduino IDE에 들어가 보드 및 포트 선택에서 해당 박스대로 따라해준다.
 
-BOARDS에 "doit" 을 검색 후 "DOIT ESP32 DEVKIT V1"을 클릭 후 "PORTS" 에서 본인이 연결한 esp32 포트를 선택해 준 뒤 확인을 눌러준다.
+BOARDS에 "doit" 을 검색 후 "DOIT ESP32 DEVKIT V1"을 클릭 후
 
-그러면 이것으로 ESP 32 사용을 위한 설정은 끝이 난다.
-
-이제 다음 ESP32 내장 LED 제어 단계로 넘어가보자.
+"PORTS" 에서 본인이 연결한 esp32 포트를 선택해 준 뒤 확인을 눌러준다.
 
 ![aa](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/d25caf1b-395d-4d70-879e-66a9251c08b8)
 
+> **그러면 이것으로 ESP 32 사용을 위한 설정은 끝이 난다.**
+
+> **이제 다음 ESP32 내장 LED 제어 단계로 넘어가보자.**
+
 # ESP32 내장 LED 제어
+
 ## Blink 예제
 
 사진에 표시한 것을 토대로 파일 -> 예제 -> 01 Basics -> Blink 순서대로 진행해준다.
 
 ![ss](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/c28a0c1a-ad10-489b-9271-a7374a1c0c53)
 
-네모로 표시한 것처럼 설정이 잘 되어있는지 확인하고 잘 되어있을 시 동그라미로 표시한 화살표를 눌러 컴파일 해준다.
+네모로 표시한 것처럼 설정이 잘 되어있는지 확인하고 잘 되어있을 시 동그라미로 표시한 화살표를 눌러 Blink 예제를 컴파일 해준다.
 
 ![dd](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/d5af94c6-7c4c-4043-ba9a-7eccf748727e)
 
