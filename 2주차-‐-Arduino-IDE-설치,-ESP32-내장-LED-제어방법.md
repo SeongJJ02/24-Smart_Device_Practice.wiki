@@ -1,9 +1,28 @@
 # 목차
 
 * Arduino IDE 설치
-
+  * cp210 드라이브 설치
+  * Arduino IDE 설정 방법
   * ESP32 내장 LED 제어
 
 # Arduino IDE 설치
+## Arduino IDE 설치
+> 아래의 링크를 클릭하여 Arduino IDE를 설치한다.
+> > https://www.arduino.cc/en/software 
 
+![ss](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/d2ec58b3-a39a-4b6a-bb93-8f984762de2c)
 
+윈도우 사용 유저는 사진에 표시한 Windows Win 10 and newer, 64 bits를 통해 설치한다.
+
+## cp210 드라이브 설치
+> 아래의 링크를 클릭하여 cp210 드라이브를 설치한다.
+> > https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads 
+
+![ddd](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/66b38917-c217-4d27-bec9-5c0e9058fef9)
+
+사진에 표시한 CP210x Universal Windows Driver 를 설치한다.
+
+## Arduino IDE 설정 방법
+Arduino IDE를 실행 후 왼쪽 상단에 파일 -> 기본 설정에 들어가 추가 보드 관리자 URL에 해당 주소를 복사, 붙여넣기 해준다.
+
+>  https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
