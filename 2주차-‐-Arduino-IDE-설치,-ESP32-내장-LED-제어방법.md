@@ -35,3 +35,7 @@ Arduino IDE를 실행 후 왼쪽 상단에 파일 -> 기본 설정에 들어가 
 
 ![hhh](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/40e3db66-8c28-406a-ab3f-61b84765e80a)
 
+![222](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/871b9d9e-eba4-47e0-83c3-a4007bd04c3b)
+
+![333](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/0a8024e6-89bd-49c9-96aa-05ec141d32ae)
+
