@@ -26,3 +26,5 @@
 Arduino IDE를 실행 후 왼쪽 상단에 파일 -> 기본 설정에 들어가 추가 보드 관리자 URL에 해당 주소를 복사, 붙여넣기 해준다.
 
 >  https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+
+![fff](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/019250cc-294f-46be-bf3f-4d9f59b81e32)
