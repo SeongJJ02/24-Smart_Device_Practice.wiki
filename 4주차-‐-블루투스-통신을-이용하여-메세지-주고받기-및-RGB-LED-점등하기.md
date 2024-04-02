@@ -94,10 +94,20 @@ void loop() {
 ![KakaoTalk_20240402_232432567_02](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/c6913c04-56fd-4e0c-9247-0ade04403074)
 
 
-그 
+그 뒤 Serial Bluetooth Terminal 어플에 들어가 Device에 들어가 휴대폰과 ESP-32-BT-Slave 연결해준다.
+
+연결 이후 Terminal에 들어가면 성공적으로 연결이 될 것이다.
+
+![KakaoTalk_20240402_232432567_03](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/3a6a963f-15d7-4d21-9aae-f4a96d37a8c3)
+
+아두이노와 휴대폰에서 각각 메시지를 보내주고 제대로 작동하는지 확인하면 이번 예제는 끝이 난다.
+
+![KakaoTalk_20240402_232432567_04](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/19d4c179-1167-4fe0-947c-369fd29142af)
 
 
 점등하기
+
+
 
 
 ````
