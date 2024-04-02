@@ -105,8 +105,13 @@ void loop() {
 ![KakaoTalk_20240402_232432567_04](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/19d4c179-1167-4fe0-947c-369fd29142af)
 
 
-점등하기
+## RGB LED 불빛 내기
 
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/da404180-62d9-4ef1-a24e-2d70796925ae)
+
+이 실습을 시작하기 이전 ESP 32에 확장 실드와 함께 해당 회로도의 방식으로 RGB LED를 연결해준다.
+
+그 뒤 해당 코드를 아두이노 IDE에 입력하여 디버깅 해준다.
 
 
 
@@ -138,8 +143,59 @@ void loop() {
 
 ````
 
+이런 코드 방식을 사용하여 LED 등을 점등할 수 있는데
+마지막 코딩에서
 
-BLE 이용 헤더
+````
+void loop() {
+
+  analogWrite(RED_PIN, 255);
+  analogWrite(GREEN_PIN, 0);
+  analogWrite(BLUE_PIN, 255);
+  delay(1000);
+}
+
+void loop() {
+
+  analogWrite(RED_PIN, 0);
+  analogWrite(GREEN_PIN, 255);
+  analogWrite(BLUE_PIN, 255);
+  delay(1000);
+}
+
+void loop() {
+
+  analogWrite(RED_PIN, 255);
+  analogWrite(GREEN_PIN, 255);
+  analogWrite(BLUE_PIN, 0);
+  delay(1000);
+}
+
+void loop() {
+
+  analogWrite(RED_PIN, 255);
+  analogWrite(GREEN_PIN, 255);
+  analogWrite(BLUE_PIN, 255);
+  delay(1000);
+}
+
+````
+
+이런 방식으로 확장하여 코드를 작성해주면 다음 영상과 같이
+
+시간이 딜레이 된 후 다음 색들을 차례대로 보여줄 수 있다.
+
+https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/fcb1be3b-a4ad-4941-b3c8-f6a3d41b9026
+
+
+
+
+## BLE를 통한 RGB 제어해보기
+
+마지막으로 BLE 통신을 통해 RGB 제어 실습을 해볼것이다.
+ESP 32 회로 연결법은 이전 RGB LED 불빛 내기 방식과 같다.
+
+먼저 이번 실습의 코딩을 보여주겠다. 
 
 
 ````
@@ -240,3 +296,69 @@ void loop() {
 }
 
 ````
+
+````
+#define SERVICE_UUID        
+#define RGB_CHARACTERISTIC_UUID 
+#define NOTYFY_CHARACTERISTIC_UUID 
+//RGB LED에 사용될 핀 번호를 정의합니다
+
+````
+
+원래 해당 코드에 적혀있는 코드들은 랜덤으로 적힌 코드인데 그 코드들은
+
+https://www.uuidgenerator.net/version4
+
+해당 사이트에서 부여받을 수 있다.
+
+하지만 이번 실습에선 nRF Connect for Mobile 이란 앱을 사용해서 블루투스 통신을 통한 LED 점등을 해볼 것이다.
+
+우선 nRF Connect for Mobile 어플을 구글 플레이 스토어에서 다운로드 받아주자
+
+(이 또한 아이폰에선 불가하며 갤럭시에서만 할 수 있는 실습임.)
+
+![KakaoTalk_20240402_232510327](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/d38de096-3556-4f08-9802-a9ad19d82f94)
+
+다운로드 하여 들어가면 다음과 같이 RGB LED Control 이란 모델이 스캔이 될 것인데 연결 해주자
+
+![KakaoTalk_20240402_233550595](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/386df1d7-0cf1-4e84-8c5c-59c30242d84b)
+
+그럼 다음과 같은 화면이 나올 것이다.
+
+![KakaoTalk_20240402_233550595_01](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/48328a0a-570d-43f0-b649-7c33e9eff889)
+
+해당 화면에서 Unknown Service를 터치해준다.
+
+![KakaoTalk_20240402_233550595_02](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/eade116b-bafd-4513-94e2-877592be3c43)
+
+그럼 다음과 같이 화면이 뜨게 될 것인데. Unknown Characteristic에 있는 화살표를 눌러준다.
+
+![KakaoTalk_20240402_233550595_03](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/fd1e77e9-a29f-40e7-b0b0-ab71373823fd)
+
+그럼 타이핑 타입을 TEXT로 바꾸어 255.0.0을 입력해주면 다음과 같이 빨간 LED 등이 점멸되고
+
+![KakaoTalk_20240402_233550595_04](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/136ba246-14d5-4e6d-b3d5-ee05047cbda5)
+
+순차적으로 0,255,0을 입력하면
+
+![KakaoTalk_20240402_233550595_05](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/14eb7da6-e7dc-493f-963b-a482ad7b6a9c)
+
+
+다음과 같이 초록색 등이 점멸되고
+
+![KakaoTalk_20240402_233550595_06](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/82a1f56f-d842-4aa5-b497-c74ca3b97cf9)
+
+0,0,255를 타이핑하면 
+
+![KakaoTalk_20240402_233550595_07](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/ab767946-b1cc-48d1-ab0f-5d1acaed98f5)
+
+파란색이 점등되며
+
+![KakaoTalk_20240402_233550595_08](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/53fc8d76-0a6f-4e1b-8f97-cada46ffd521)
+
+마지막으로 255,255,255를 입력하면
+
+![KakaoTalk_20240402_233550595_10](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/855e87ab-1101-4525-8dee-b7b90b907ad0)
+
+세가지 색이 모두 점등된 보랏빛이 보이게 된다.
+이로써 블루투스를 이용한 실습이 마무리 되게 된다,
