@@ -1,5 +1,8 @@
 블루투스 통신 헤더
 
+
+
+````
 #include "BluetoothSerial.h" // 블루투스 통신을 위한 헤더 include
 
 const char *pin = "1234";
@@ -39,7 +42,12 @@ void loop() {
 
 
 
+
+
+
 점등하기
+`
+
 
 #define RED_PIN 4 // 빨간색 핀
 #define GREEN_PIN 15 // 초록색 핀
@@ -64,10 +72,12 @@ void loop() {
   analogWrite(BLUE_PIN, 255);
   delay(1000);
 }
+`
+
 
 BLE 이용 헤더
 
-
+`
 //라이브러리를 가져옵니다.
 #include <BLEDevice.h>
 #include <BLEServer.h>
@@ -162,3 +172,5 @@ void loop() {
 
   delay(100);  // 알림 간격을 조절할 수 있습니다.
 }
+
+'
