@@ -3,6 +3,8 @@
 
 
 ``
+
+
 #include "BluetoothSerial.h" // 블루투스 통신을 위한 헤더 include
 
 const char *pin = "1234";
