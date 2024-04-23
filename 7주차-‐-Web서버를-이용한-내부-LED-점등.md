@@ -160,6 +160,7 @@ HTTP 서비스를 위해서는 대개 80번 포트가 지정된다.
 
 예제를 실행시키기 위한 코드는 다음과 같다.
 
+``` C
 // Import required libraries
 #include <WiFi.h>
 #include <AsyncTCP.h>
@@ -277,7 +278,7 @@ void setup(){
 
 void loop() {
 }
-
+```
 
 디버깅에 성공하면 시리얼 모니터에 뜨는 IP를 브라우저 주소 입력창에 작성하면 된다.
 
