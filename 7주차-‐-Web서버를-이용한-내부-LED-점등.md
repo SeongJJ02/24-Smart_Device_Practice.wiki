@@ -154,6 +154,7 @@ HTTP 서비스를 위해서는 대개 80번 포트가 지정된다.
 이번 예제는 ESP32의 내장 LED를 제어하는 웹페이지를 구현하는 실습이다.
 
 코드를 작성하고 실행하기 이전에, ESPAsyncWebSrv 라이브러리를 설치해준다.
+
 ![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/3540bf5e-d4cb-4a3a-883d-7723c61265aa)
 
 
