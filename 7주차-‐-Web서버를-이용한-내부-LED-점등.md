@@ -172,6 +172,75 @@ const int output2 = 2;        // GPIO 핀 번호
 
 AsyncWebServer server(80);    // 서버 포트 설정
 
+void handleRoot(AsyncWebServerRequest *request) {
+  String message = "GPIO 2 현재 상태: " + output2State;
+  request->send(200, "text/plain", message);
+}
+
+void handleGpioOn(AsyncWebServerRequest *request) {
+  Serial.println("GPIO 2 ON");
+  output2State = "on";
+  digitalWrite(output2, HIGH);
+  String message = "GPIO 2 변경됨: ON";
+  request->send(200, "text/plain", message);
+}
+
+void handleGpioOff(AsyncWebServerRequest *request) {
+  Serial.println("GPIO 2 OFF");
+  output2State = "off";
+  digitalWrite(output2, LOW);
+  String message = "GPIO 2 변경됨: OFF";
+  request->send(200, "text/plain", message);
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(output2, OUTPUT);
+  digitalWrite(output2, LOW);
+
+  // WiFi에 연결
+  WiFi.begin(ssid, password);
+  Serial.print("WiFi 연결 중");
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.println("");
+  Serial.println("연결된 WiFi 네트워크: " + String(ssid));
+  Serial.println("IP 주소: " + WiFi.localIP().toString());
+
+  // 루트 경로 설정
+  server.on("/", HTTP_GET, handleRoot);
+
+  // GPIO 핀 ON 설정 경로
+  server.on("/2/on", HTTP_GET, handleGpioOn);
+
+  // GPIO 핀 OFF 설정 경로
+  server.on("/2/off", HTTP_GET, handleGpioOff);
+
+  server.begin();  // 웹 서버 시작
+}
+
+void loop() {
+  // 메인 코드에 특별한 실행 로직이 없는 경우 loop()는 비워둘 수 있습니다.
+}
+```
+
+아래 코드는 람다 함수를 이용한 코드이다.
+
+``` C
+#include <WiFi.h>
+#include <ESPAsyncWebServer.h>
+#include <AsyncTCP.h>
+
+const char* ssid = "전성재의 iPhone";          // WiFi 네트워크 이름
+const char* password = "banted132564!";  // WiFi 비밀번호
+
+String output2State = "off";  // GPIO 핀의 초기 상태
+const int output2 = 2;        // GPIO 핀 번호
+
+AsyncWebServer server(80);    // 서버 포트 설정
+
 void setup() {
   Serial.begin(115200);
   pinMode(output2, OUTPUT);   // GPIO 핀을 출력으로 설정
@@ -221,6 +290,9 @@ void loop() {
   // 메인 코드에 특별한 실행 로직이 없는 경우 loop()는 비워둘 수 있습니다.
 }
 ```
+
+
+디버깅에 성공하면 시리얼 모니터에 뜨는 IP를 브라우저 주소 입력창에 작성하면 된다.
 
 
 ***
