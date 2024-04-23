@@ -41,8 +41,7 @@ Bluetooth는 휴대폰, 노트북, 이어폰, 헤드폰 등의 휴대기기를 �
 또는 아두이노 IDE를 실행하여 파일 -> 예제 -> BluetoothSerial -> SerialToSerialBT를 실행하여 코드를 받아준다.
 
 
-````
-
+``` C
 
 #include "BluetoothSerial.h" // 블루투스 통신을 위한 헤더 include
 
@@ -81,7 +80,7 @@ void loop() {
   delay(20);
 }
 
-````
+```
 
 그 이후 디버깅을 해준 뒤 [Serial Bluetooth Terminal]이라는 어플을 구글 플레이 스토어에서 다운받아준다.
 
@@ -115,7 +114,7 @@ void loop() {
 
 
 
-````
+``` C
 #define RED_PIN 4 // 빨간색 핀
 #define GREEN_PIN 15 // 초록색 핀
 #define BLUE_PIN 2 // 파란색 핀
@@ -141,12 +140,12 @@ void loop() {
 }
 
 
-````
+```
 
 이런 코드 방식을 사용하여 LED 등을 점등할 수 있는데
 마지막 코딩에서
 
-````
+``` C
 void loop() {
 
   analogWrite(RED_PIN, 255);
@@ -179,7 +178,7 @@ void loop() {
   delay(1000);
 }
 
-````
+```
 
 이런 방식으로 확장하여 코드를 작성해주면 다음 영상과 같이
 
@@ -198,7 +197,7 @@ ESP 32 회로 연결법은 이전 RGB LED 불빛 내기 방식과 같다.
 먼저 이번 실습의 코딩을 보여주겠다. 
 
 
-````
+``` C
 
 //라이브러리를 가져옵니다.
 #include <BLEDevice.h>
@@ -295,15 +294,15 @@ void loop() {
   delay(100);  // 알림 간격을 조절할 수 있습니다.
 }
 
-````
+```
 
-````
+``` C
 #define SERVICE_UUID        
 #define RGB_CHARACTERISTIC_UUID 
 #define NOTYFY_CHARACTERISTIC_UUID 
 //RGB LED에 사용될 핀 번호를 정의합니다
 
-````
+```
 
 원래 해당 코드에 적혀있는 코드들은 랜덤으로 적힌 코드인데 그 코드들은
 
