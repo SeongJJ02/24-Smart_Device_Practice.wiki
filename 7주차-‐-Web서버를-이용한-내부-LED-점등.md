@@ -461,6 +461,259 @@ void loop() {
 ### web server를 활용한 DH11 온습도 표시
 
 
+> 이번 실습의 준비물과 연결법을 먼저 알아보자
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/6cb0aec3-de36-4907-9c89-123067883fd3)
+
+해당 사진에 나온듯이 보드에 DH11 센서를 연결하여 준비해주자.
+
+실습 코드를 작성하기 전에 DHT sensor library를 설치해주자
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/d4f72621-eba6-4c79-b9c1-e8c6eac83e31)
+
+설치가 완료되었으면 아두이노 IDE에서 아래 코드를 작성해보자.
+
+***
+
+### 아두이노 IDE만을 사용한 온습도 실습
+> 웹서버를 이용한 온습도 실습 이전에 먼저 아두이노 IDE 자체만으로 실행해보자
+
+코드는 아래와 같다.
+
+``` C
+#include <DHT.h>
+
+#define DHTPIN 18          // DHT11 센서에 연결된 핀 번호
+#define DHTTYPE DHT11     // DHT 센서 유형
+
+DHT dht(DHTPIN, DHTTYPE);
+
+void setup() {
+  Serial.begin(115200);
+  dht.begin();
+}
+
+void loop() {
+  delay(2000);  // 2초마다 센서 값을 읽습니다.
+
+  // 온도 및 습도 값 읽기
+  float temperature = dht.readTemperature();
+  float humidity = dht.readHumidity();
+
+  // 센서 값 출력
+  Serial.print("온도: ");
+  Serial.print(temperature);
+  Serial.print(" °C, 습도: ");
+  Serial.print(humidity);
+  Serial.println(" %");
+}
+```
+컴파일 이후 이런 화면이 출력된다면 성공이다.
+
+온습도 센서에 입김을 불었을 때 표시값이 사진처럼 달라지는지 확인해보자
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/92dcef33-a3f2-4dae-92e3-a53c9b1ce240)
+
+
+
+***
+
+### web server를 활용한 DH11 온습도 표시
+
+> 그럼 이제 아래 코드를 사용하여 웹서버를 이용한 온습도 예제를 시도해보자
+
+``` C
+#include <WiFi.h>
+#include <AsyncTCP.h>
+#include <ESPAsyncWebSrv.h>
+#include <Adafruit_Sensor.h>
+#include <DHT.h>
+
+const char* ssid = "전성재의 iPhone";          // WiFi 네트워크 이름
+const char* password = "banted132564!";  // WiFi 비밀번호
+
+#define DHTPIN 18     // DHT 센서에 연결된 디지털 핀
+#define DHTTYPE DHT11    
+
+// 온습도 센서 객체 생성
+DHT dht(DHTPIN, DHTTYPE);
+
+// 80번 포트에서 AsyncWebServer 객체 생성
+AsyncWebServer server(80);
+
+// DHT 온도 읽기 함수
+String readDHTTemperature() {
+  // 센서 읽기는 최대 2초가 소요될 수 있습니다. (센서가 매우 느립니다.)
+  // 기본값으로 섭씨로 온도 읽기
+  float t = dht.readTemperature();
+  // 화씨로 온도 읽으려면 매개 변수를 true로 설정
+  //float t = dht.readTemperature(true);
+  // 읽기 실패 시 조기에 종료하고 다시 시도합니다.
+  if (isnan(t)) {
+    Serial.println("DHT 센서에서 읽기 실패!");
+    return "--";
+  }
+  else {
+    Serial.println(t);
+    return String(t);
+  }
+}
+
+// DHT 습도 읽기 함수
+String readDHTHumidity() {
+  // 센서 읽기는 최대 2초가 소요될 수 있습니다. (센서가 매우 느립니다.)
+  float h = dht.readHumidity();
+  if (isnan(h)) {
+    Serial.println("DHT 센서에서 읽기 실패!");
+    return "--";
+  }
+  else {
+    Serial.println(h);
+    return String(h);
+  }
+}
+
+// 인덱스 HTML 페이지
+const char index_html[] PROGMEM = R"rawliteral(
+<!DOCTYPE HTML>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" 
+    href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" 
+    integrity=
+    "sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" 
+    crossorigin="anonymous">
+  <style>
+    html {
+      font-family: Arial;
+      display: inline-block;
+      margin: 0px auto;
+      text-align: center;
+    }
+    h2 { font-size: 3.0rem; }
+    p { font-size: 3.0rem; }
+    .units { font-size: 1.2rem; }
+    .dht-labels {
+      font-size: 1.5rem;
+      vertical-align: middle;
+      padding-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h2>ESP32 DHT Server</h2>
+  <p>
+    <i class="fas fa-thermometer-half" style="color:#059e8a;"></i>
+    <span class="dht-labels">온도</span>
+    <span id="temperature">%TEMPERATURE%</span>
+    <sup class="units">&deg;C</sup>
+  </p>
+  <p>
+    <i class="fas fa-tint" style="color:#00add6;"></i>
+    <span class="dht-labels">습도</span>
+    <span id="humidity">%HUMIDITY%</span>
+    <sup class="units">&percnt;</sup>
+  </p>
+</body>
+<script>
+setInterval(function() {
+  // XMLHttpRequest 객체를 사용하여 "/temperature" 엔드포인트로 GET 요청을 전송
+  var xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 200) {
+      // 요청이 완료되고 성공적인 응답을 받았을 때, 온도 값을 업데이트합니다.
+      document.getElementById("temperature").innerHTML = this.responseText;
+    }
+  };
+  xhttp.open("GET", "/temperature", true);
+  xhttp.send();
+}, 2000); // 2초 간격으로 업데이트합니다.
+
+setInterval(function() {
+  // XMLHttpRequest 객체를 사용하여 "/humidity" 엔드포인트로 GET 요청을 전송
+  var xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 200) {
+      // 요청이 완료되고 성공적인 응답을 받았을 때, 습도 값을 업데이트합니다.
+      document.getElementById("humidity").innerHTML = this.responseText;
+    }
+  };
+  xhttp.open("GET", "/humidity", true);
+  xhttp.send();
+}, 2000); //2초 간격으로 업데이트합니다.
+</script>
+</html>
+)rawliteral";
+
+// 플레이스홀더를 DHT 값으로 대체하는 함수
+String processor(const String& var){
+  if(var == "TEMPERATURE"){
+    return readDHTTemperature();
+  }
+  else if(var == "HUMIDITY"){
+    return readDHTHumidity();
+  }
+    return String();
+}
+
+void setup(){
+  // 디버깅용 시리얼 포트 설정
+  Serial.begin(115200);
+
+  dht.begin();
+
+  // Wi-Fi 연결
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(1000);
+    Serial.println("Wi-Fi에 연결 중...");
+}
+
+// ESP32 로컬 IP 주소 출력
+Serial.println(WiFi.localIP());
+
+// 루트(/) 웹 페이지 라우팅
+server.on("/", HTTP_GET, [](AsyncWebServerRequest *request){
+  request->send_P(200, "text/html", index_html, processor);
+});
+
+// "/temperature" 엔드포인트에 대한 GET 요청 처리
+server.on("/temperature", HTTP_GET, [](AsyncWebServerRequest *request){
+  request->send_P(200, "text/plain", readDHTTemperature().c_str());
+});
+
+// "/humidity" 엔드포인트에 대한 GET 요청 처리
+server.on("/humidity", HTTP_GET, [](AsyncWebServerRequest *request){
+  request->send_P(200, "text/plain", readDHTHumidity().c_str());
+});
+
+// 서버 시작
+server.begin();
+}
+
+void loop(){
+
+}
+```
+
+시리얼 모니터에서 아래와 같이 IP 주소가 나타난다면 연결 성공!
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/f5c59b87-e2ac-4709-8436-92e27622c8a9)
+
+나타난 IP주소를 본인이 사용하는 브라우저 주소창에 입력하면 다음과 같은 창과 결과값이 나오게 된다
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/3620e41a-289f-479f-8632-ebad8124656c)
+
+해당 값들은 본인의 DH11 센서가 넘겨주는 값을 이미지로 산출해준다.
+
+최대 2초정도의 시간 사이클마다 값이 새로고침 되는 것을 확인 할 수 있었다.
+
+이번에도 역시 입김을 불어 값이 변화하는지 확인해보고 다음과 같이 값이 변화한다면 이번 실습은 모두 성공적으로 마무리 할 수 있다.
+
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/46a5faf2-2af6-407e-8075-e7476c9d8695)
 
 
 ***
@@ -468,3 +721,15 @@ void loop() {
 ## 후기
 
 > 마치며...
+
+이번 실습은 저번 차시와 매우 유사하여 실습예제를 하는것에 있어서 큰 어려움을 느끼진 않았다
+
+처음 스마트 디바이스 실습을 수강했을땐 진짜 아무것도 모르는 햇병아리였는데 나도 성장해나가고 있다는걸 몸소 느끼고 있는 것 같다.
+
+다만 이번 차시에서는 코드 작성하는것과 실습 예제는 매우 간단하였지만 ESP32 USB가 엄청난 횟수의 인식오류와 
+
+각종 내부 오류들로 실습을 끝마치는데 보다 훨씬 많은 시간을 허비했다..
+
+아두이노 IDE 같은 경우엔 이번차시에 완벽하게 재정비를 마쳤고
+
+다음 차시엔 새로운 USB잭을 구매하여 인식 오류를 없애 소중한 시간을 절약해야겠다는 생각이 든 주차였다.
