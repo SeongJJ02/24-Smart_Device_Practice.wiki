@@ -430,6 +430,31 @@ void loop() {
 } 코드에 특별한 실행 로직이 없는 경우 loop()는 비워둘 수 있습니다.
 }
 ```
+디버깅에 성공하면 시리얼 모니터에 뜨는 IP를 브라우저 주소 입력창에 작성하면 된다.
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/20c77178-481b-4502-89b0-58b8e77b1b0f)
+
+> 연결화면
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/143f6900-cee5-4571-85c2-a22428bc4df2)
+
+![기본](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/26810db7-8ec7-44cc-b000-7b74b92b9db8)
+
+> On 설정 시 모습
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/3d3bd524-6e3d-462f-ac12-c68ced3c7fd1)
+
+![on](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/80803097-d55a-40e3-a6d8-f644eac89f8c)
+
+
+> Off 설정 시 모습
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/52dff9ba-d9d8-4ba2-9be0-dea3fd0a1b2c)
+
+
+![off](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/4d6c7d3f-61ff-4ef6-919f-e03a15f47b7a)
+
+
 
 ***
 
