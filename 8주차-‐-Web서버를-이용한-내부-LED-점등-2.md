@@ -247,26 +247,31 @@ void loop(){
 
 ![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/d459f35e-4608-436a-8385-8b6433d20dca)
 
-그 이후 파일의 압축을 푼 뒤 실행을 하게되면 CMD 창이 하나 열리게 될텐데 처음 킨 곳에
+그 이후 파일의 압축을 푼 뒤 실행을 하게되면 CMD 창이 하나 열리게 될텐데
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/ffda2a55-1d4f-4cef-9f6c-8f49fb8a5850)
+
+처음 킨 곳에 자신의 Your Authtoken 값을 입력해 토큰 값을 먼저 지정해준다.
 
 ```
 ngrok config add-authtoken (자신의 Your Authtoken 값)
 ```
 
-자신의 Your Authtoken 값을 입력해 토큰 값을 먼저 지정해준다. 그 이후
+그 이후 ngrok tcp 에 나의 IP 포트를 입력하여 주소를 얻어준다.
 
 ```
 ngrok tcp (서버IP:포트)
 ```
-이 코드를 이용해 나의 IP 포트를 입력해준다
+
 그러면 다음과 같은 화면이 나올것이다.
 
 ![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/f5d80e6c-82d1-4384-9f29-63cb2513b6d6)
 
-tcp://를 제외한 주소를 본인의 브라우저 입력창에 입력해주면 다음과 같이 구동이 가능할것이다. 이런 화면이 나온다면 성공!
+tcp://를 제외한 주소를 본인의 브라우저 입력창에 입력해주면 다음과 같이 구동이 가능할것이다.
 
 ![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/9d5c098c-3b21-467a-9f8f-5f327e59b09a)
 
+이런 화면이 나온다면 성공!
 
 ## 후기
 이번 차시에서는 IP ngrok에 IP 주소와 포트를 입력하였으나 주소창에 띄웠을 때 실행이 안되어 엄청 애먹었다.
