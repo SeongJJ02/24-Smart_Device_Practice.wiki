@@ -249,7 +249,6 @@ void loop(){
 
 그 이후 파일의 압축을 푼 뒤 실행을 하게되면 CMD 창이 하나 열리게 될텐데
 
-![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/ae292ba9-c11a-46a7-be0b-3d81120d844e)
 
 처음 킨 곳에
 
