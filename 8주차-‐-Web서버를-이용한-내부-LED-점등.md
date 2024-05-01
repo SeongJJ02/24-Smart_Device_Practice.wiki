@@ -221,7 +221,9 @@ void loop(){
 }
 ```
 
-먼저 아래 사이트에 접속하여 로그인 및 설치를 진행해주자
+***
+
+설정이 다 끝났다면 아래 사이트에 접속하여 로그인 및 설치를 진행해주자
 
 ![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/bb561b22-b4d3-406a-b2e2-71765578a868)
 
