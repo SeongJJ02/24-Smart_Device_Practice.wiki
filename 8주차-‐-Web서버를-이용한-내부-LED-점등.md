@@ -240,17 +240,14 @@ void loop(){
 
 간편한 다운로드 및 설치, TLS/SSL 보안 연결을 사용한 안전한 연결, 개발 및 테스트 용이성이 Ngrok을 사용하게 된 이유이다.
 
-![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/9d1aa69c-b82c-4cbb-a913-7674db663907)
 
+***
 
 로그인을 하게되면 이 창이 나오게 될텐데 본인의 사양에 맞는 파일을 선택해 다운로드 해주자.
 
 ![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/d459f35e-4608-436a-8385-8b6433d20dca)
 
-그 이후 파일의 압축을 푼 뒤 실행을 하게되면 CMD 창이 하나 열리게 될텐데
-
-
-처음 킨 곳에
+그 이후 파일의 압축을 푼 뒤 실행을 하게되면 CMD 창이 하나 열리게 될텐데 처음 킨 곳에
 
 ```
 ngrok config add-authtoken (자신의 Your Authtoken 값)
