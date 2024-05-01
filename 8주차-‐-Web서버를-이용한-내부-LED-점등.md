@@ -9,12 +9,26 @@
 
 ## 강의내용 정리
 > 먼저 DH11 이전 예제들은 7주차에서 진행하였음을 알려드립니다.
+
 > [이전 예제](https://github.com/SeongJJ02/24-Smart_Device_Practice/wiki/7%EC%A3%BC%EC%B0%A8-%E2%80%90-Web%EC%84%9C%EB%B2%84%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EB%82%B4%EB%B6%80-LED-%EC%A0%90%EB%93%B1) 이곳에서 이전 예제의 라이브러리를 다운로드 해주시길 바랍니다.
 
 ### 유동 IP란?
 
+유동IP는 장치가 인터넷에 연결될 때마다 ISP로부터 동적으로 할당받아 변경되는 주소입니다.
+
+여기서 ISP란, 인터넷에 접속할 수 있도록 하는 연결 서비스와 이메일, 웹 호스팅, 도메인 등의 부가 서비스를 제공하는 기업(SK브로드밴드,LG U+, KT 등)을 의미합니다.
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/0ece38e4-f9b3-4d70-b3d9-f87e0171cfff)
+
 
 ### DDNS란?
+> DNS에 대해선 전 주차에 설명해두었습니다.
+
+DDNS 또는 Dynamic DNS(동적 DNS)라고 쓰이며 실시간으로 DNS를 갱신하는 방식을 말한ㄷ,
+
+주로 도메인의 IP가 유동적인 경우에 사용되는데 이를 사용하는 이유는
+
+IP가 바뀌어도 DDNS로 설정한 도메인값은 변하지 않기 때문에 용이한 접속이 가능해져 사용한다.
 
 
 ## 실습 예제
@@ -66,12 +80,10 @@ ngrok config add-authtoken (자신의 Your Authtoken 값)
 ngrok tcp (서버IP:포트)
 ```
 이 코드를 이용해 나의 IP 포트를 입력해준다
+그러면 다음과 같은 화면이 나올것이다.
 
-참고로 IP 주소를 쉽게 아는 법은 CMD 창을 켜서 ipconfig를 입력해주면 쉽게 알 수 있다.
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/f5d80e6c-82d1-4384-9f29-63cb2513b6d6)
 
-```
-ipconfig
-```
+tcp://를 제외한 주소를 본인의 브라우저 입력창에 입력해주면 다음과 같이 구동이 가능할것이다. 이런 화면이 나온다면 성공!
 
-![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/d0733b31-56e8-4bdd-90b3-3e1b38b9ec51)
-
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/9d5c098c-3b21-467a-9f8f-5f327e59b09a)
