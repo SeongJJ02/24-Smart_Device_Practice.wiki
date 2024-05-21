@@ -268,6 +268,8 @@ void loop() {
 
 회로는 방금 한 예제와 같게 연결해주자
 
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/723532a5-81c2-4c11-8914-f43201996a84)
+
 코드
 
 ```C 
@@ -406,7 +408,7 @@ void loop() {
 
 ```
 
-![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/723532a5-81c2-4c11-8914-f43201996a84)
+
 
 
 ***
