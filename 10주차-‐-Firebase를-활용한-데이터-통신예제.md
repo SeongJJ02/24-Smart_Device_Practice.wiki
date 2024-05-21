@@ -209,3 +209,17 @@ void loop() {
 }
 
 ```
+
+ledState: 0 일때는 ESP 32에 아무 반응이 없지만
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/5511d441-2f36-456e-a58b-b0f832cbfdb7)
+
+![KakaoTalk_20240522_072748527](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/0ab0d30a-7194-4a93-9011-a2a5beb73230)
+
+
+ledState:1 일때 점등되는걸 확인할 수 있다.
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/f4b582de-0c72-4978-ae27-c1d63b052486)
+
+![KakaoTalk_20240522_072748527_01](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/5d4165da-5987-4895-8ae8-fa9787944da5)
+
