@@ -5,7 +5,7 @@
 
 * 실습 예제 
   * Firebase 프로젝트 만들기 및 Firebase 라이브러리 설치하기 과정
-  * 내부 LED 점등
+  * Firebase를 활용한 내부 LED 점등
   * 빛 감지 센서
   * 빛 센서값 데이터 로깅
   * 빛 센서의 변화량을 실시간으로 표시해 주는 앱
@@ -58,9 +58,9 @@ Firebase는 개발자가 네이티브 모바일 애플리케이션과 달리 일
 
 ![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/95f5ef2d-3a99-4492-92ba-27da50247d61)
 
-그 후 데이터베이스 만들기를 클릭하여 데이터베이스 기본 설정을 마친 후 규칙을 개시해준다.
+그 후 데이터베이스 만들기를 클릭하여 데이터베이스 기본 설정을 마친 후 규칙을 개시해준다. 처음엔 false로 적혀있을텐데 True로 바꿔주자
 
-![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/0c542f52-ff42-4b33-a24d-e6f627011461)
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/37a5d152-3b4e-4842-a9fd-a2d782389566)
 
 이 이후엔 이전과 같이 좌측 바에서 빌드를 찾고, Authentication 섹션에 들어간 후 시작하기를 클릭한다.
 
@@ -85,4 +85,127 @@ Firebase는 개발자가 네이티브 모바일 애플리케이션과 달리 일
 
 ![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/0081fea2-c24e-49d6-ba61-c159f9937c52)
 
+# 실습 예제
 
+## Firebase를 활용한 내부 LED 점등
+
+코드
+
+``` C
+
+#include <WiFi.h>
+#include <FirebaseESP32.h>
+
+//Provide the token generation process info.
+#include "addons/TokenHelper.h"
+//Provide the RTDB payload printing info and other helper functions.
+#include "addons/RTDBHelper.h"
+
+// Firebase 설정
+#define FIREBASE_HOST "https://esp-32-practice-default-rtdb.firebaseio.com/" // 데이터베이스 경로를 입력한다.
+#define FIREBASE_AUTH "AIzaSyAusW5zG-P9J-p0cL_rJrzE3Gx7SZFFZs8" // 웹 API 키를 입력한다.
+#define WIFI_SSID "WiFi 아이디"
+#define WIFI_PASSWORD "WiFi 비밀번호"
+
+// 내장 LED 핀 설정
+#define LED_PIN 2
+
+// Firebase 객체 생성
+FirebaseData firebaseData;
+
+FirebaseAuth auth;
+FirebaseConfig config;
+bool signupOK = false;
+unsigned long sendDataPrevMillis = 0;
+
+void setup_wifi() {
+  delay(10);
+  // Wi-Fi 네트워크에 연결 시작
+  Serial.println();
+  Serial.print("연결 중인 Wi-Fi: ");
+  Serial.println(WIFI_SSID);
+
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("");
+  Serial.println("Wi-Fi 연결됨");
+  Serial.println("IP 주소: ");
+  Serial.println(WiFi.localIP());
+}
+
+void setup() {
+  // 시리얼 통신 초기화
+  Serial.begin(115200);
+
+  // WiFi 연결
+  setup_wifi();
+
+  // API 키를 할당합니다.(필수)
+  config.api_key = FIREBASE_AUTH;
+
+  //RTDB URL을 할당합니다.(필수)
+  config.database_url = FIREBASE_HOST;
+
+  /* Sign up */
+  if (Firebase.signUp(&config, &auth, "", "")){
+    Serial.println("ok");
+    signupOK = true;
+  }
+  else{
+    Serial.printf("%s\n", config.signer.signupError.message.c_str());
+  }
+
+  // 긴 실행 시간이 필요한 토큰 생성 작업을 위한 콜백 함수를 할당합니다.
+  config.token_status_callback = tokenStatusCallback; 
+
+  Firebase.begin(&config, &auth);
+  Firebase.reconnectWiFi(true);
+  // 내장 LED 핀 설정
+  pinMode(LED_PIN, OUTPUT);
+
+  // "/ledState" 경로를 0으로 초기화
+  if (Firebase.ready() && signupOK)
+  {
+    if (Firebase.RTDB.setInt(&firebaseData, "/ledState", 0)){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + firebaseData.dataPath());
+      Serial.println("TYPE: " + firebaseData.dataType());
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + firebaseData.errorReason());
+    }
+  }
+}
+void loop() {
+  // Firebase.ready() 함수는 인증 작업을 처리하기 위해 반복적으로 호출되어야 합니다.
+  if (Firebase.ready() && signupOK && \
+  (millis() - sendDataPrevMillis > 2000 || sendDataPrevMillis == 0))
+  {
+    sendDataPrevMillis = millis();
+
+    // Firebase에서 LED 상태 가져오기
+    int ledState = 0;
+    if (Firebase.RTDB.getInt(&firebaseData, "/ledState")) {
+      if (firebaseData.dataType() == "int") {
+        ledState = firebaseData.intData();
+        Serial.println(ledState);
+        if (ledState == 1) {
+          digitalWrite(LED_PIN, HIGH);
+        } else {
+          digitalWrite(LED_PIN, LOW);
+        }
+      }
+    }
+    else {
+        Serial.println(firebaseData.errorReason());
+    }
+  }
+}
+
+```
