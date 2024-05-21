@@ -6,7 +6,7 @@
 * 실습 예제 
   * Firebase 프로젝트 만들기 및 Firebase 라이브러리 설치하기 과정
   * Firebase를 활용한 내부 LED 점등
-  * 빛 감지 센서
+  * 빛 감지 센서값 읽기
   * 빛 센서값 데이터 로깅
   * 빛 센서의 변화량을 실시간으로 표시해 주는 앱
   * Firebase 웹 앱 호스팅
@@ -225,3 +225,35 @@ ledState:1 일때 점등되는걸 확인할 수 있다.
 
 ![KakaoTalk_20240522_072748527_01](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/5d4165da-5987-4895-8ae8-fa9787944da5)
 
+## 빛 감지 센서값 읽기
+
+ESP 32는 해당 사진처럼 연결해주자.
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/185baa4c-84dc-4292-bc46-7368cb9cc8f9)
+
+코드
+
+``` C 
+
+int sensorPin = 34;
+int value = 0;
+
+void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  value = analogRead(sensorPin);
+
+  Serial.println(value);
+
+  delay(500);
+}
+
+```
+
+***
+
+정상적으로 작동했다면 빛 감지 센서가 빛에 반응하여 시리얼 모니터에 이를 수치로 변환하여 출력해 주는 것을 확인할 수 있다.
+
+![KakaoTalk_20240522_073312289](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/19bf5630-d8cd-45a0-b3e8-7c66f04d5076)
