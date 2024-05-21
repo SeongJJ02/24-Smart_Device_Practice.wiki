@@ -79,7 +79,7 @@ Firebase는 개발자가 네이티브 모바일 애플리케이션과 달리 일
 ![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/d396a1bc-c428-419d-996b-262c2a781e27)
 
 
-### Firebase 라이브러리 설치하기
+## Firebase 라이브러리 설치하기
 
 이번 예제를 성공적으로 진행하려면 4.3.10 버전을 설치해야한다. 이점에 유의하여 설치를 진행해주자.
 
