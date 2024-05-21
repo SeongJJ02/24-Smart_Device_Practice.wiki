@@ -210,6 +210,8 @@ void loop() {
 
 ```
 
+***
+
 ledState: 0 일때는 ESP 32에 아무 반응이 없지만
 
 ![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/5511d441-2f36-456e-a58b-b0f832cbfdb7)
