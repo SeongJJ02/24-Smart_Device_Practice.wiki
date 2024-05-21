@@ -4,8 +4,7 @@
   * Firebase란 무엇인가?
 
 * 실습 예제 
-  * Firebase 프로젝트 만들기
-  * Firebase 라이브러리 설치하기
+  * Firebase 프로젝트 만들기 및 Firebase 라이브러리 설치하기 과정
   * 내부 LED 점등
   * 빛 감지 센서
   * 빛 센서값 데이터 로깅
@@ -25,11 +24,11 @@
 
 Firebase는 전통적인 방법론보다 개발자에게 세 가지 주요 이점을 제공한다.
 
-**보다 간편한 애플리케이션 구축**
+**1. 보다 간편한 애플리케이션 구축**
 
-**보다 간편한 애플리케이션 릴리스 및 모니터링**
+**2. 보다 간편한 애플리케이션 릴리스 및 모니터링**
 
-**사용자 참여 및 애플리케이션 프로모션을 쉽게 추적**
+**3. 사용자 참여 및 애플리케이션 프로모션을 쉽게 추적**
 
 이 플랫폼에 의존하는 개발자는 직접 개발해야 하는 서비스에 액세스할 수 있으며 이를 통해 강력한 애플리케이션 경험을 제공하는 데 집중할 수 있다.
 
@@ -40,3 +39,50 @@ Firebase의 핵심 기능에는 데이터베이스 관리, 파일 스토리지, 
 Firebase는 Google Cloud에 기반한 NoSQL 실시간 데이터베이스를 사용한다. 위에 나열된 이러한 서비스는 클라우드에서 호스팅되며, 많은 서비스가 앱이 직접 액세스할 수 있는 백엔드 기술에 의존한다. API 끝점 및 미들웨어가 데이터베이스를 질의할 필요가 없으므로 구별이 중요하다. 대신 Firebase 콘솔은 관리 액세스를 제공하며 개발자는 프론트엔드의 애플리케이션 개발에 중점을 둔다.
 
 Firebase는 개발자가 네이티브 모바일 애플리케이션과 달리 일반적으로 크로스 플랫폼으로 알려진 iOS, Android 및 Web용 애플리케이션을 구축할 수 있도록 지원한다. 개발자는 React Native, Flutter 및 JavaScript와 같은 인기 있는 모바일 언어용 SDK를 사용하여 iOS 및 Android 장치에서 한 번 실행된 니어 네이티브 모바일 애플리케이션을 구축한다. 웹 지향적이지만 모바일 장치에서도 렌더링되지만 플랫폼 간 개발 SDK의 모든 기능이 아닌 PWA(Progressive Web Applications)와 이와 대조된다.
+
+## Firebase 프로젝트 만들기 및 Firebase 라이브러리 설치하기 과정
+
+[Firebase 홈페이지](https://console.firebase.google.com/u/0/?hl=ko) 먼 해당 홈페이지에 접속하여 로그인을 하고, 프로젝트 만들기를 클릭한다.
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/e37091a0-ba0b-45c6-99d7-07adca6f99e2)
+
+프로젝트명을 설정하고 계속 버튼을 클릭해준다.
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/959add16-fce3-4cb8-99ae-479fee5aa5d9)
+
+해당 Google 애널리틱스 설정은 본인이 원하는 설정일 시 설정해준다.
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/174227a2-3f96-499f-bcc0-050c8713b71d)
+
+프로젝트 생성을 한 뒤, 좌측 바의 빌드를 누르고, 펼쳐진 메뉴들 중 Realtime Database를 클릭해준다.
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/95f5ef2d-3a99-4492-92ba-27da50247d61)
+
+그 후 데이터베이스 만들기를 클릭하여 데이터베이스 기본 설정을 마친 후 규칙을 개시해준다.
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/0c542f52-ff42-4b33-a24d-e6f627011461)
+
+이 이후엔 이전과 같이 좌측 바에서 빌드를 찾고, Authentication 섹션에 들어간 후 시작하기를 클릭한다.
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/b5a05bd1-1d92-4bb0-96d2-d893f6b0abee)
+
+익명 방식을 선택하고, 사용 설정을 체크해주자.
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/506082d1-e46b-4069-b502-827cd5ea8843)
+
+그 이후 좌측 상단의 톱니바퀴를 클릭해 주고, 프로젝트 설정에 들어간다.
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/5c8f87d5-21eb-4542-bdcf-4a91d180b4f8)
+
+그 뒤 웹 API 키를 복사해 두면 Firebase 기본 설정은 끝이 난다.
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/d396a1bc-c428-419d-996b-262c2a781e27)
+
+
+### Firebase 라이브러리 설치하기
+
+이번 예제를 성공적으로 진행하려면 4.3.10 버전을 설치해야한다. 이점에 유의하여 설치를 진행해주자.
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/0081fea2-c24e-49d6-ba61-c159f9937c52)
+
+
