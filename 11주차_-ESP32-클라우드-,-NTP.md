@@ -22,18 +22,50 @@
 
 ### AWS란?
 
- AWS의 장점
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/f5b971fb-12ac-4b87-aac8-1f0fe169ac9a)
 
- NTP
+AWS는 미국의 아마존 기업에서 제공하는 클라우드 서비스로 컴퓨팅, 스토리지, 데이터베이스와 같은 인프라 기술부터 기계 학습 및 인공 지능, 데이터 레이크 및 분석, 사물 인터넷 등의 새로운 기술까지 다른 클라우드 공급자보다 훨씬 더 많은 서비스와 서비스 내 기능을 제공한다. 이를 통해 더 빠르고, 쉽고, 경제적으로 기존 애플리케이션을 클라우드로 이동하고 상상할 수 있는 거의 모든 것을 구축할 수 있다.
+
+### AWS의 장점
+
+1. 저렴한 비용 : 'Pay as you go' 방식
+2. 속도 및 민첩성 개선 : 데이터 센터 운영 및 유지관리에 비용 투자 불필요
+3. 민첩성, 즉각적 융통성 : 설치가 빠르고 관리가 편함
+
+### NTP
+
+
 
 
 ***
 
 ### NTP란?
 
- 동작원리
- 계층 구조
- 장점
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/94814d07-41af-49dc-8837-767e0a99ec43)
+
+ * 정의: NTP (Network Time Protocol)는 네트워크를 통해 컴퓨터 시스템 간의 시간을 동기화하는 프로토콜이다.
+
+### 동작원리
+
+1. NTP는서버와 클라이언트 간의 시간 정보를 주고 받아 시간을 동기화
+2. NTP 서버는 정밀한 원자 시계 또는 GPS를 통해 정확한 시간을 유지
+3. 클라이언트는 주기적으로 NTP 서버에 접속하여 시간 정보를 갱신
+
+### 계층 구조
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/ef2a634d-769b-48d6-92a1-325d4a32685f)
+
+1. Stratum 0: 원자 시계, GPS 등 절대시간을 제공하는 장치
+2. Stratum 1: Stratum 0 장치와 직접 연결 된 NTP 서버
+3. Stratum 2: Stratum 1 서버와 동기화 된 서버들
+
+이러한 방식으로 Stratum 15 까지 존재한다.
+
+### 장점
+
+1.데이터의 손실방지
+2.로그의 대한 분석효율 상승
+3. 예약된 작업의 실행불가 상황 방지
 
 ## 실습
 
@@ -197,8 +229,13 @@ void onLedStateChange()  {
 
 ![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/43231a59-026b-40da-a888-b2ff2c1a8419)
 
+ESP32의 led_state 변수와 switch를 Link 해주면 끝이다.
+
+위에서 했던 방식대로, ADD 버튼을 눌러 temperature 변수를 제어할 chart 위젯을 선택해준다.
+
 ![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/80a1b86e-24a8-4277-962c-7fbb08271341)
 
+이렇게 하면 준비는 끝나게 된다 이제 실습을 해보자
 
 ### 실습 결과
 
@@ -225,6 +262,12 @@ void onLedStateChange()  {
 > 보드 연결법
 
 ![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/1f6b67c3-f177-4227-8057-c68ec6e5cd2b)
+
+
+
+실험에 앞서 Adafruit_SSD1306 라이브러리와 Adafruit_GFX 라이브러리 두 가지 라이브러리를 검색 후 설치해주자 
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/a1d34cbf-4da6-4b23-874e-18b4bba345f3)
 
 코드
 
@@ -273,8 +316,11 @@ void loop() {
 
 ```
 
+### 실습결과
 
 
+
+코드를 컴파일 하게 되면 위 코드에서 설정한 것과 같이 OLED 화면에 "Hello world"가 뜨는 것을 확인할 수 있다.
 
 ***
 
@@ -397,3 +443,10 @@ void loop() {
 }
 
 ```
+
+
+### 실습결과
+
+
+
+코드를 업로드 시키게 되면 OLED화면에 실시간 시간이 출력되는 것을 확인할 수 있었다.
