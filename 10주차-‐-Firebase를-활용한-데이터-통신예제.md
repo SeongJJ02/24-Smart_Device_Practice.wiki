@@ -606,5 +606,78 @@ const firebaseConfig = {
 
 ***
 
+### 실습결과
 
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/4365eab1-f1b0-48a0-90c5-b52c078e9cb8)
+
+index.html 파일을 열어 보면, json파일 형식으로 출력되던 값이 시각적으로 변환되는 것을 확인할 수 있다.
+
+
+
+## Firebase 웹 앱 호스팅
+
+시작에 앞서 Firebase CLI 를 설치해주자.
+
+### Firebase CLI 설치하기
+
+> https://firebase.google.com/docs/cli?hl=ko 에서 cli 실행 파일을 다운로드 받을 수 있다. C:// 드라이브의 영문 폴더에 다운로드 받아야 한다.
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/76ee81a8-68d5-4d52-b0ab-0bd047dc92a2)
+
+Windows용 Firebase CLI 바이너리를 클릭하여 다운로드 받는다.
+
+***
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/f38f69dc-7ad2-46d1-926c-94f92c1ae0ec)
+
+추가 정보를 클릭한 뒤 실행 버튼을 눌러 앱을 시작한다.
+
+***
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/9a718171-ce45-4b75-bad5-7a0f6e6fdc35)
+
+Allow Firebase to collect CLI and Emulator Suite usage and error reporting information? 라는 질문에 y를 눌러 대답해주면 로그인 창으로 이동한다.
+
+***
+
+![화면 캡처 2024-06-04 234953](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/af1ee0fb-6979-4548-81c9-9f58607dd890)
+
+브라우저 창에서 로그인을 완료하면 위와 같은 창이 뜨면서 Firebase 프롬프트가 활성화된다.
+
+***
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/6c0ad791-52fb-4c28-934b-40f2e3c81802)
+
+cd 를 입력하면 현재 폴더를 확인하거나 지정한 폴더로 이동 가능하다.
+
+d: 를 입력하여 d:\ 드라이브로 이동한 뒤 미리 d:\ 드라이브에 만들어 둔 project 파일로 이동하여 mkdir project를 입력하면 해당 폴더에 project폴더를 만들 수 있다.
+
+firebase projects:list 명령어를 실행하면 Firebase 프로젝트 리스트를 확인 할 수 있다.
+
+
+***
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/e2a0a128-6645-49b4-b988-1c26030cb01b)
+
+firebase init 명령어를 입력하고, **Are you ready to proceed? ** 라는 질문에 y로 대답해주게 되면 6개의 인스턴스가 출력된다.
+
+그 중에서 ( )Hosting: Configure files for Firebase Hosting and (optionally) set up GitHub Action deploys
+
+이 인스턴스에 화살표 키를 눌러 이동한 뒤 스페이스를 눌러 체크하고 엔터를 누르면 다음과 같은 창이 뜬다.
+
+***
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/bc90af5a-30da-453f-b562-ef3c2e76e8a4)
+
+여기서 Use an existing project를 선택한다.
+
+***
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/8678ffdc-8fad-402b-b94b-cb301bdf9d5b)
+
+화살표 키로 ESP32-LIGHT-SENSOR를 선택 후 엔터를 누른다.
+
+***
+
+![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/2dbb39e1-3b24-42d9-a025-619faba63427)
 
