@@ -450,6 +450,6 @@ void loop() {
 
 ### 실습결과
 
+코드를 컴파일 하면 OLED화면에 실시간 시간이 출력되는 것을 확인할 수 있다.
 
-
-코드를 업로드 시키게 되면 OLED화면에 실시간 시간이 출력되는 것을 확인할 수 있었다.
+![KakaoTalk_20240604_231804081](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/b4db0bf8-6eb6-445c-8dd5-d1aa35889b05)
