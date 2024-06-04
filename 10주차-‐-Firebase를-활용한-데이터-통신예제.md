@@ -484,15 +484,15 @@ void loop() {
 
     <script>
     // 웹 앱의 Firebase 구성
-    const firebaseConfig = {
-        apiKey: "AIzaSyDHkqJKPH2Bdd23cA65TVSJvoREmomBJ_U",
-        authDomain: "esp32-light-sensor-1dba9.firebaseapp.com",
-        databaseURL: "https://esp32-light-sensor-1dba9-default-rtdb.firebaseio.com/",
-        projectId: "esp32-light-sensor-1dba9",
-        storageBucket: "esp32-light-sensor-1dba9.appspot.com",
-        messagingSenderId: "833883897042",
-        appId: "1:833883897042:web:656e64c1bd6390bf13810b"
-    };
+const firebaseConfig = {
+  apiKey: "AIzaSyCvhsAuTnPkBLqb6vZdOXHtBSxAwxSPNKg",
+  authDomain: "esp32-light-sensor-e0348.firebaseapp.com",
+  databaseURL: "https://esp32-light-sensor-e0348-default-rtdb.firebaseio.com",
+  projectId: "esp32-light-sensor-e0348",
+  storageBucket: "esp32-light-sensor-e0348.appspot.com",
+  messagingSenderId: "470144410255",
+  appId: "1:470144410255:web:e5a2788cb7dacf042b06fa"
+};
 
     // Firebase 초기화
     firebase.initializeApp(firebaseConfig);
