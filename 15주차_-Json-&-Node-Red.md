@@ -158,7 +158,7 @@ void loop() {
 
 ## Jason 인코딩
 
-1.이번에는 Serialize를 선택할 것이다.
+1.이번에는 Serialize를 선택하여 진행할 것이다. 방식은 이전과 같다.
 
 ![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/ed0cbd18-902a-4976-983b-5986c59fcd2f)
 
